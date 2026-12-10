@@ -86,4 +86,6 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  artifactName: ${productName}-Setup-${version}.${ext}
+  # nome fisso: il portale structurad.it scarica sempre
+  # releases/latest/download/DICOM-Grei-Setup.exe (la versione è nel titolo della release)
+  artifactName: DICOM-Grei-Setup.${ext}

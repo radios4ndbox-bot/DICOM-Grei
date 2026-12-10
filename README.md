@@ -455,7 +455,7 @@ Per la distribuzione da parte dell'IT (SCCM, Intune, GPO), da un account
 amministratore o di sistema:
 
 ```bat
-"DICOM Grei-Setup-<versione>.exe" /S /allusers
+"DICOM-Grei-Setup.exe" /S /allusers
 "%ProgramFiles%\DICOM Grei\Uninstall DICOM Grei.exe" /S /allusers
 ```
 
@@ -475,9 +475,12 @@ quella copia va disinstallata da «App installate» del suo account.
    gh repo create <org>/dicom-grei --private --source=. --remote=origin --push
    ```
 2. Ogni push su `main` (o `workflow_dispatch`) produce l'artifact
-   `DICOM Grei-Setup-<versione>.exe` (artifact `dicom-grei-setup`). Installato
+   `DICOM-Grei-Setup.exe` (artifact `dicom-grei-setup`). Installato
    sopra una versione «DICOM Import Tool», la aggiorna al suo posto.
-3. Un tag `vX.Y.Z` pubblica anche una GitHub Release.
+3. Un tag `vX.Y.Z` pubblica anche una GitHub Release. Il portale
+   [structurad.it](https://structurad.it) scarica sempre l'installer dell'ultima release
+   (`releases/latest/download/DICOM-Grei-Setup.exe`): il nome del file è fisso
+   apposta, la versione si legge nel titolo della release.
 4. Consigliato: da quella macchina, `npm install` una volta e committare il
    `package-lock.json` per build riproducibili.
 
